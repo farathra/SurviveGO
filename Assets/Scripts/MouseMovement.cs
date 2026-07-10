@@ -5,7 +5,7 @@ public class MouseMovement : MonoBehaviour
     [SerializeField] private Transform playerBody;
     [SerializeField] private Transform cameraBody;
 
-    [SerializeField] private float mouseSensitivity = 100f;
+    [SerializeField] private float mouseSensitivity = 40f;
 
     private float xRotation = 0f;
     private float yRotation = 0f;
@@ -28,8 +28,8 @@ public class MouseMovement : MonoBehaviour
 
     private void HandleInput()
     {
-        mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * 5f * Time.deltaTime;
+        mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * 5f * Time.deltaTime;
     }
 
     private void HandleRotation()
@@ -47,7 +47,7 @@ public class MouseMovement : MonoBehaviour
         playerBody.rotation = Quaternion.Euler(0f, yRotation, 0f);
         cameraBody.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
     }
-
+    
 
     private void LockCursor()
     {
